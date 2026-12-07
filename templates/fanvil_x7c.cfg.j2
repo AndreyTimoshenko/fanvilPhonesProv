@@ -1,0 +1,123 @@
+<<VOIP CONFIG FILE>>Version:2.0002                              
+<AUTOUPDATE CONFIG MODULE>
+FDPS Enable :0
+FDPS Server :
+PNP Enable :0
+DHCP Option :{% if wan_configured %}0{% else %}66{% endif %}
+Download Mode :{{ download_mode }}
+Download Protocol :4
+Download Server IP :{{ provision_url }}
+Download Interval :{{ download_interval }}
+Download CommonConf :1
+Save Provision Info :0
+Device Cert Mode :1
+Trust Certification :0
+Auto etc Url :{{ provision_url }}ca.crt
+Enable Auto Upgrade :0
+Enable Auto FW Info :0
+<VPN CONFIG MODULE>
+VPN mode :{{ vpn_mode }}
+L2TP LNS IP :{{ vpn_server }}
+L2TP User Name :{{ vpn_user }}
+L2TP Password :{{ vpn_password }}
+L2TP Negotiate DNS :1
+Enable VPN Tunnel :{{ vpn_tunnel }}
+Enable IPSEC :0
+<GLOBAL CONFIG MODULE>
+WAN Mode :{{ wan_mode }}
+WAN Type :{{ wan_type }}
+WAN IP :{{ wan_ip }}
+WAN Subnet Mask :{{ wan_mask }}
+WAN Gateway :{{ wan_gw }}
+WAN GateWay :{{ wan_gw }}
+Primary DNS :{{ wan_dns1 }}
+Secondary DNS :{{ wan_dns2 }}
+Enable DHCP :{{ enable_dhcp }}
+DHCP Auto DNS :{{ dhcp_auto_dns }}
+Enable PPPoE :0
+Default Protocol :2
+Time Zone :12
+Time Zone Name :GMT+3
+Enable DST :0
+Default Language :ru
+Language :ru
+DefaultLanguage :ru
+<PHONE CONFIG MODULE>
+Default Language :ru
+Language :ru
+DefaultLanguage :ru
+LCD Language :ru
+<PHONE FEATURE MODULE>
+Menu Password :{{ menu_password }}
+Caller Display Type :5
+P1 Caller Name Type :5
+P2 Caller Name Type :5
+Default Language :ru
+Language :ru
+DefaultLanguage :ru
+LDAP Search :1
+Search Path :1
+--LDAP Config-- :
+LDAP1 Title :{{ ldap_title }}
+LDAP1 Server :{{ ldap_host }}
+LDAP1 port :{{ ldap_port }}
+LDAP1 Base :{{ ldap_base }}
+LDAP1 Use SSL :0
+LDAP1 Version :3
+LDAP1 Calling Line :-1
+LDAP1 Bind Line :-1
+LDAP1 In Call Search :1
+LDAP1 Out Call Search :1
+LDAP1 Authenticate :3
+LDAP1 Username :{{ ldap_username }}
+LDAP1 Password :{{ ldap_password }}
+LDAP1 Tel Attr :telephoneNumber
+LDAP1 Mobile Attr :mobile
+LDAP1 Other Attr :other
+LDAP1 Name Attr :cn sn ou
+LDAP1 Sort Attr :cn
+LDAP1 Displayname :cn
+LDAP1 Number Filter :(|(telephoneNumber=%)(mobile=%)(other=%))
+LDAP1 Name Filter :(|(cn=%)(sn=%))
+LDAP1 Max Hits :50
+LDAP1 Display Type :0
+LDAP1 Search Type :0
+<MMI CONFIG MODULE>
+--MMI Account--  :
+Account1 Name :admin
+Account1 Password :{{ mmi_admin_password }}
+Account1 Level :10
+<SIP CONFIG MODULE>
+SIP Pswd Encryption :0
+STUN Server :
+STUN Port :3478
+--SIP Line List--  :
+SIP1 Enable Reg :{{ sip1_enable }}
+SIP1 Phone Number :{{ sip1_number }}
+SIP1 Display Name :{{ sip1_display }}
+SIP1 Sip Name :{{ sip1_user }}
+SIP1 Register Addr :{{ pbx_host }}
+SIP1 Register Port :{{ pbx_port }}
+SIP1 Register User :{{ sip1_user }}
+SIP1 Register Pswd :{{ sip1_password }}
+SIP1 Register TTL :180
+SIP1 Subscribe Expires :600
+SIP1 Proxy Addr :{{ pbx_host }}
+SIP1 Proxy Port :{{ pbx_port }}
+SIP1 Transport :0
+SIP1 VoiceCodecMap :PCMA,PCMU
+SIP2 Enable Reg :{{ sip2_enable }}
+SIP2 Phone Number :{{ sip2_number }}
+SIP2 Display Name :{{ sip2_display }}
+SIP2 Sip Name :{{ sip2_user }}
+SIP2 Register Addr :{{ pbx_host }}
+SIP2 Register Port :{{ pbx_port }}
+SIP2 Register User :{{ sip2_user }}
+SIP2 Register Pswd :{{ sip2_password }}
+SIP2 Register TTL :180
+SIP2 Subscribe Expires :600
+SIP2 Proxy Addr :{{ pbx_host }}
+SIP2 Proxy Port :{{ pbx_port }}
+SIP2 Transport :0
+SIP2 VoiceCodecMap :PCMA,PCMU
+<<END OF FILE>>

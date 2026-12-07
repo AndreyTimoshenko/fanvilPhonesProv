@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block title %}Настройки — Fanvil Provision{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Глобальные настройки стенда</h1>
+  <p class="muted">Значения по умолчанию для новых карточек и автоподстановки. Пароли в открытом виде.</p>
+
+  <form method="post" action="/settings">
+    <fieldset>
+      <legend>PBX</legend>
+      <div class="grid">
+        <div>
+          <label>PBX host</label>
+          <input type="text" name="pbx_host" value="{{ settings.pbx_host }}">
+        </div>
+        <div>
+          <label>PBX port</label>
+          <input type="text" name="pbx_port" value="{{ settings.pbx_port }}">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>LDAP (на Asterisk — только для cfg телефонов)</legend>
+      <p class="hint">Organisation / Domain / Admin — параметры каталога по умолчанию, можно менять. В cfg уходит host/base/bind.</p>
+      <div class="grid">
+        <div>
+          <label>Organisation</label>
+          <input type="text" name="ldap_organisation" value="{{ settings.ldap_organisation }}">
+        </div>
+        <div>
+          <label>Domain</label>
+          <input type="text" name="ldap_domain" value="{{ settings.ldap_domain }}" placeholder="example.com">
+          <p class="hint">Из домена: base <code>{{ ldap_base_from_domain or '—' }}</code>, admin DN <code>cn=admin,{{ ldap_base_from_domain or '…' }}</code></p>
+        </div>
+        <div>
+          <label>Admin password (cn=admin,…)</label>
+          <input type="text" name="ldap_admin_password" value="{{ settings.ldap_admin_password }}">
+          <p class="hint">Сейчас admin DN: <code>{{ ldap_admin_dn }}</code></p>
+        </div>
+        <div>
+          <label>LDAP host</label>
+          <input type="text" name="ldap_host" value="{{ settings.ldap_host }}">
+        </div>
+        <div>
+          <label>LDAP port</label>
+          <input type="text" name="ldap_port" value="{{ settings.ldap_port }}">
+        </div>
+        <div>
+          <label>LDAP base (в cfg)</label>
+          <input type="text" name="ldap_base" value="{{ settings.ldap_base }}">
+        </div>
+        <div>
+          <label>LDAP title</label>
+          <input type="text" name="ldap_title" value="{{ settings.ldap_title }}">
+        </div>
+        <div>
+          <label>Bind DN телефонов (в cfg)</label>
+          <input type="text" name="ldap_username" value="{{ settings.ldap_username }}">
+        </div>
+        <div>
+          <label>Bind password телефонов (в cfg)</label>
+          <input type="text" name="ldap_password" value="{{ settings.ldap_password }}">
+        </div>
+      </div>
+      <label style="margin-top:0.75rem">
+        <input type="checkbox" name="sync_ldap_from_domain" value="1">
+        При сохранении пересчитать Base DN из Domain
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>L2TP defaults</legend>
+      <div class="grid">
+        <div>
+          <label>L2TP server</label>
+          <input type="text" name="l2tp_server" value="{{ settings.l2tp_server }}">
+        </div>
+        <div>
+          <label>L2TP user</label>
+          <input type="text" name="l2tp_user" value="{{ settings.l2tp_user }}">
+        </div>
+        <div>
+          <label>L2TP password</label>
+          <input type="text" name="l2tp_password" value="{{ settings.l2tp_password }}">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Provision</legend>
+      <p class="hint">MMI admin и Menu password генерируются отдельно для каждого аппарата (см. карточку).</p>
+      <div class="grid">
+        <div>
+          <label>Provision base URL (пусто = авто с IP DHCP-интерфейса)</label>
+          <input type="text" name="provision_base_url" value="{{ settings.provision_base_url }}" placeholder="http://x.x.x.x/provision/">
+        </div>
+        <div>
+          <label>Lock after provision (1 = отключить повторный AP в cfg)</label>
+          <input type="text" name="lock_after_provision" value="{{ settings.lock_after_provision }}">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>DHCP pool</legend>
+      <div class="grid">
+        <div>
+          <label>Interface</label>
+          <select name="dhcp_interface">
+            <option value="">— не выбран —</option>
+            {% for iface in interfaces %}
+            <option value="{{ iface.name }}" {% if settings.dhcp_interface == iface.name %}selected{% endif %}>
+              {{ iface.name }} {% if iface.addr %}({{ iface.addr }}){% endif %} [{{ iface.state }}]
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label>Range start</label>
+          <input type="text" name="dhcp_range_start" value="{{ settings.dhcp_range_start }}">
+        </div>
+        <div>
+          <label>Range end</label>
+          <input type="text" name="dhcp_range_end" value="{{ settings.dhcp_range_end }}">
+        </div>
+        <div>
+          <label>Router / gateway</label>
+          <input type="text" name="dhcp_router" value="{{ settings.dhcp_router }}">
+        </div>
+        <div>
+          <label>DNS</label>
+          <input type="text" name="dhcp_dns" value="{{ settings.dhcp_dns }}">
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="row-actions">
+      <button type="submit">Сохранить настройки</button>
+      <a class="btn secondary" href="/dhcp">Управление DHCP</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

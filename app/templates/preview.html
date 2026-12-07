@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Превью cfg — Fanvil Provision{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Превью {{ filename }}</h1>
+  <div class="row-actions">
+    <a class="btn" href="/provision/{{ filename }}">Скачать</a>
+    <a class="btn ghost" href="/phones/{{ phone.id }}">Назад к карточке</a>
+  </div>
+  <pre style="white-space:pre-wrap;background:#0f1720;color:#d7ecff;padding:1rem;border-radius:8px;overflow:auto">{{ content }}</pre>
+</div>
+{% endblock %}

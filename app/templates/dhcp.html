@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}DHCP — Fanvil Provision{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>DHCP стенда</h1>
+  <p class="muted">Раздача только на выбранном интерфейсе. Не включайте в боевую LAN с чужим DHCP.</p>
+
+  <p>
+    Статус:
+    {% if enabled %}
+      <span class="badge on">ENABLED</span>
+    {% else %}
+      <span class="badge off">DISABLED</span>
+    {% endif %}
+  </p>
+  <p>Интерфейс: <code>{{ settings.dhcp_interface or 'не выбран' }}</code></p>
+  <p>Option 66 / provision: <code>{{ provision_url or 'будет вычислен при старте' }}</code></p>
+
+  {% if conf_preview %}
+  <h2>Текущий dnsmasq.conf</h2>
+  <pre style="white-space:pre-wrap;background:#0f1720;color:#d7ecff;padding:1rem;border-radius:8px;overflow:auto">{{ conf_preview }}</pre>
+  {% endif %}
+
+  <form method="post" action="/dhcp/enable" style="display:inline">
+    <button type="submit" class="secondary">DHCP ON</button>
+  </form>
+  <form method="post" action="/dhcp/disable" style="display:inline;margin-left:0.5rem">
+    <button type="submit" class="danger">DHCP OFF</button>
+  </form>
+  <a class="btn ghost" href="/settings" style="margin-left:0.5rem">К настройкам интерфейса/пула</a>
+</div>
+{% endblock %}

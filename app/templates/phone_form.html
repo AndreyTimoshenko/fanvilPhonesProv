@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Редактирование' if phone else 'Новый аппарат' }} — Fanvil Provision{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{% if is_new %}Новый аппарат{% else %}Редактирование аппарата{% endif %}</h1>
+  <p class="muted">Пароли хранятся и показываются открытым текстом. MMI/Menu генерируются на каждый аппарат.</p>
+
+  <form method="post" action="{{ form_action }}">
+    <fieldset>
+      <legend>Идентификация</legend>
+      <div class="grid">
+        <div>
+          <label>Модель *</label>
+          <select name="model" required>
+            {% for key, label in model_labels.items() %}
+            <option value="{{ key }}" {% if (phone.model if phone else 'x7c') == key %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label>MAC *</label>
+          <input type="text" name="mac" required value="{{ phone.mac if phone and phone.mac is defined else '' }}" placeholder="0C383E5C2799">
+        </div>
+        <div>
+          <label>Заметки</label>
+          <input type="text" name="notes" value="{{ phone.notes if phone and phone.notes is defined else '' }}">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Пароли аппарата (MMI / Menu)</legend>
+      <div class="grid">
+        <div>
+          <label>Menu Password (6 цифр)</label>
+          <input type="text" name="menu_password" value="{{ phone.menu_password if phone else '' }}" required>
+        </div>
+        <div>
+          <label>MMI admin Password</label>
+          <input type="text" name="mmi_admin_password" value="{{ phone.mmi_admin_password if phone else '' }}" required>
+        </div>
+      </div>
+      {% if not is_new %}
+      <div class="row-actions">
+        <button type="submit" formaction="/phones/{{ phone.id }}/regen-passwords" class="secondary">Перегенерировать MMI/Menu</button>
+      </div>
+      {% else %}
+      <p class="hint">При открытии формы уже подставлены новые случайные значения; можно изменить вручную.</p>
+      {% endif %}
+    </fieldset>
+
+    <fieldset>
+      <legend>Сервер телефонии (PBX)</legend>
+      <div class="grid">
+        <div>
+          <label>PBX host (пусто = default {{ settings.pbx_host }})</label>
+          <input type="text" name="pbx_host" value="{{ phone.pbx_host if phone else '' }}" placeholder="{{ settings.pbx_host }}">
+        </div>
+        <div>
+          <label>PBX port</label>
+          <input type="text" name="pbx_port" value="{{ phone.pbx_port if phone else '' }}" placeholder="{{ settings.pbx_port }}">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>SIP 1</legend>
+      <p class="hint">Пароль генерируется автоматически — его же вручную пропишите в Asterisk (secret / password).</p>
+      <label><input type="checkbox" name="sip1_enable" value="1" {% if not phone or phone.sip1_enable %}checked{% endif %}> Включить регистрацию</label>
+      <div class="grid">
+        <div>
+          <label>Номер</label>
+          <input type="text" name="sip1_number" value="{{ phone.sip1_number if phone else '' }}">
+        </div>
+        <div>
+          <label>Display</label>
+          <input type="text" name="sip1_display" value="{{ phone.sip1_display if phone else '' }}">
+        </div>
+        <div>
+          <label>User</label>
+          <input type="text" name="sip1_user" value="{{ phone.sip1_user if phone else '' }}">
+        </div>
+        <div>
+          <label>Password (для Asterisk)</label>
+          <input type="text" name="sip1_password" value="{{ phone.sip1_password if phone else '' }}" required>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>SIP 2 (опционально)</legend>
+      <label><input type="checkbox" name="sip2_enable" value="1" {% if phone and phone.sip2_enable %}checked{% endif %}> Включить вторую линию</label>
+      <div class="grid">
+        <div>
+          <label>Номер</label>
+          <input type="text" name="sip2_number" value="{{ phone.sip2_number if phone else '' }}">
+        </div>
+        <div>
+          <label>Display</label>
+          <input type="text" name="sip2_display" value="{{ phone.sip2_display if phone else '' }}">
+        </div>
+        <div>
+          <label>User</label>
+          <input type="text" name="sip2_user" value="{{ phone.sip2_user if phone else '' }}">
+        </div>
+        <div>
+          <label>Password (для Asterisk)</label>
+          <input type="text" name="sip2_password" value="{{ phone.sip2_password if phone else '' }}">
+        </div>
+      </div>
+      {% if not is_new %}
+      <div class="row-actions">
+        <button type="submit" formaction="/phones/{{ phone.id }}/regen-sip-passwords" class="secondary">Перегенерировать SIP-пароли</button>
+      </div>
+      {% endif %}
+    </fieldset>
+
+    <fieldset>
+      <legend>LDAP</legend>
+      <p class="hint">Пустые поля → значения из глобальных настроек (default {{ settings.ldap_host }}:{{ settings.ldap_port }}).</p>
+      <div class="grid">
+        <div>
+          <label>LDAP host</label>
+          <input type="text" name="ldap_host" value="{{ phone.ldap_host if phone else '' }}" placeholder="{{ settings.ldap_host }}">
+        </div>
+        <div>
+          <label>LDAP port</label>
+          <input type="text" name="ldap_port" value="{{ phone.ldap_port if phone else '' }}" placeholder="{{ settings.ldap_port }}">
+        </div>
+        <div>
+          <label>Base DN</label>
+          <input type="text" name="ldap_base" value="{{ phone.ldap_base if phone else '' }}" placeholder="{{ settings.ldap_base }}">
+        </div>
+        <div>
+          <label>Bind DN / Username</label>
+          <input type="text" name="ldap_username" value="{{ phone.ldap_username if phone else '' }}" placeholder="{{ settings.ldap_username }}">
+        </div>
+        <div>
+          <label>LDAP password</label>
+          <input type="text" name="ldap_password" value="{{ phone.ldap_password if phone else '' }}" placeholder="{{ settings.ldap_password }}">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Сеть (static IP в полевой сети)</legend>
+      <p class="hint">
+        Если заполнены <b>IP + Mask + Gateway</b>, в cfg будет режим <code>WAN Mode :STATIC</code>
+        и <code>Enable DHCP :0</code>. Иначе телефон останется на DHCP.
+        DNS1 при пустом поле подставится из Gateway.
+      </p>
+      <div class="grid">
+        <div>
+          <label>WAN IP *</label>
+          <input type="text" name="wan_ip" value="{{ phone.wan_ip if phone else '' }}" placeholder="x.x.x.x">
+        </div>
+        <div>
+          <label>Mask *</label>
+          <input type="text" name="wan_mask" value="{{ phone.wan_mask if phone else '255.255.255.0' }}">
+        </div>
+        <div>
+          <label>Gateway *</label>
+          <input type="text" name="wan_gw" value="{{ phone.wan_gw if phone else '' }}" placeholder="x.x.x.x">
+        </div>
+        <div>
+          <label>DNS1</label>
+          <input type="text" name="wan_dns1" value="{{ phone.wan_dns1 if phone else '' }}" placeholder="как Gateway">
+        </div>
+        <div>
+          <label>DNS2</label>
+          <input type="text" name="wan_dns2" value="{{ phone.wan_dns2 if phone else '' }}">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>VPN L2TP</legend>
+      <label><input type="checkbox" name="vpn_enabled" value="1" {% if phone and phone.vpn_enabled %}checked{% endif %}> Подключать по L2TP (без IPsec)</label>
+      <p class="hint">IP телефона добавьте вручную в address-list <code>phonesL2tp</code> на CCR {{ settings.l2tp_server }}.</p>
+      <div class="grid">
+        <div>
+          <label>L2TP server</label>
+          <input type="text" name="vpn_server" value="{{ phone.vpn_server if phone else '' }}" placeholder="{{ settings.l2tp_server }}">
+        </div>
+        <div>
+          <label>L2TP user</label>
+          <input type="text" name="vpn_user" value="{{ phone.vpn_user if phone else '' }}" placeholder="{{ settings.l2tp_user }}">
+        </div>
+        <div>
+          <label>L2TP password</label>
+          <input type="text" name="vpn_password" value="{{ phone.vpn_password if phone else '' }}" placeholder="{{ settings.l2tp_password }}">
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="row-actions">
+      <button type="submit">Сохранить</button>
+      {% if phone %}
+      <button type="submit" formaction="/phones/{{ phone.id }}/generate" class="secondary">Сохранить и сгенерировать cfg</button>
+      <a class="btn ghost" href="/provision/{{ phone.mac }}.cfg" target="_blank">Скачать cfg</a>
+      <a class="btn ghost" href="/phones/{{ phone.id }}/preview">Превью</a>
+      <button type="submit" formaction="/phones/{{ phone.id }}/delete" class="danger" onclick="return confirm('Удалить аппарат?')">Удалить</button>
+      {% endif %}
+      <a class="btn ghost" href="/">К списку</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

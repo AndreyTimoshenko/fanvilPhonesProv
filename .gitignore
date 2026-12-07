@@ -1,0 +1,10 @@
+.env
+data/provision.db
+data/provision/*.cfg
+data/dnsmasq/dnsmasq.conf
+data/dnsmasq/enabled
+data/dnsmasq/*.leases
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/

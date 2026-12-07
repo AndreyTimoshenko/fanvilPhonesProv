@@ -1,0 +1,1 @@
+"""Fanvil provision stand application."""

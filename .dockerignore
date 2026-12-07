@@ -1,0 +1,8 @@
+.venv
+data/provision.db
+data/provision/*.cfg
+data/dnsmasq/enabled
+data/dnsmasq/dnsmasq.conf
+data/dnsmasq/*.leases
+__pycache__
+.git

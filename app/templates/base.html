@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Fanvil Provision{% endblock %}</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #fff;
+      --text: #1c2430;
+      --muted: #5b6775;
+      --accent: #0b6e4f;
+      --accent2: #0a4d68;
+      --danger: #9b2226;
+      --border: #d7dee7;
+      --warn: #9a6700;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Liberation Sans", sans-serif;
+      background: linear-gradient(160deg, #e8eef3 0%, #f7f3ea 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      background: #123;
+      color: #fff;
+      padding: 1rem 1.5rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header a { color: #d7ecff; text-decoration: none; margin-right: 1rem; }
+    header a:hover { color: #fff; }
+    header .brand { font-weight: 700; letter-spacing: 0.02em; margin-right: auto; }
+    main { max-width: 1100px; margin: 1.5rem auto; padding: 0 1rem 3rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 8px 24px rgba(18, 34, 51, 0.06);
+    }
+    h1, h2 { margin-top: 0; }
+    .muted { color: var(--muted); }
+    .flash {
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      background: #e7f6ee;
+      border: 1px solid #b7e0c7;
+    }
+    .flash.error { background: #fdeCEC; border-color: #f0b4b4; }
+    .flash.warn { background: #fff7e0; border-color: #f0d58a; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 0.55rem 0.4rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 0.6rem 0 0.25rem; }
+    input[type=text], input[type=password], input[type=number], select, textarea {
+      width: 100%;
+      padding: 0.5rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font: inherit;
+      background: #fff;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem 1rem; }
+    .row-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+    button, .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 6px;
+      padding: 0.55rem 0.9rem;
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn.secondary { background: var(--accent2); }
+    .btn.danger { background: var(--danger); }
+    .btn.ghost { background: #e8eef3; color: var(--text); }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: #e8eef3;
+    }
+    .badge.on { background: #d8f3e3; color: #0b6e4f; }
+    .badge.off { background: #f1e4e4; color: #9b2226; }
+    .hint { font-size: 0.85rem; color: var(--muted); margin-top: 0.35rem; }
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 1rem 0;
+      padding: 0.75rem 1rem 1rem;
+    }
+    legend { padding: 0 0.35rem; font-weight: 600; }
+    code { background: #eef2f6; padding: 0.1rem 0.35rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Fanvil Provision Stand</div>
+    <nav>
+      <a href="/">Аппараты</a>
+      <a href="/phones/new">Новый</a>
+      <a href="/settings">Настройки</a>
+      <a href="/dhcp">DHCP</a>
+      <a href="/logout">Выход</a>
+    </nav>
+  </header>
+  <main>
+    {% if request.query_params.get('msg') %}
+      <div class="flash">{{ request.query_params.get('msg') }}</div>
+    {% endif %}
+    {% if request.query_params.get('error') %}
+      <div class="flash error">{{ request.query_params.get('error') }}</div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

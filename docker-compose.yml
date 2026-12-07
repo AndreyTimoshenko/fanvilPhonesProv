@@ -1,0 +1,28 @@
+services:
+  app:
+    build: .
+    container_name: fanvil-provision-app
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - .env
+    environment:
+      DATA_DIR: /data
+      CFG_TEMPLATES_DIR: /app/cfg_templates
+      HTML_TEMPLATES_DIR: /app/app/templates
+      DNSMASQ_DATA_DIR: /data/dnsmasq
+    volumes:
+      - ./data:/data
+      - ./templates:/app/cfg_templates:ro
+      - ./references:/app/references:ro
+      - ./app:/app/app:ro
+
+  dhcp:
+    build: ./dhcp
+    container_name: fanvil-provision-dhcp
+    restart: unless-stopped
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      - ./data/dnsmasq:/etc/dnsmasq-data
